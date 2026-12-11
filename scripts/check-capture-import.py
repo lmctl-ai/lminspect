@@ -11,4 +11,6 @@ with tempfile.TemporaryDirectory(prefix='lminspect-import-') as temp:
     (work/'scenario/scenario.go').write_bytes(original)
     (work/'go.mod').write_text('module capture-check\n\ngo 1.26\n\nrequire github.com/lmctl-ai/lminspect v0.0.0\nreplace github.com/lmctl-ai/lminspect => ' + json.dumps(str(root)) + '\n')
     (work/'integration_test.go').write_bytes((root/'scripts/import-check.go.txt').read_bytes())
+    (work/'go.sum').write_bytes((root/'go.sum').read_bytes())
+    subprocess.run(['go', 'mod', 'tidy'], cwd=work, check=True)
     subprocess.run(['go', 'test', '-v', './...'], cwd=work, check=True)
