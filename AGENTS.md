@@ -8,3 +8,11 @@ Start at durable-memory/index.md for architecture, DSL, parity notes, and status
 - Redaction guard: `python scripts/test-sanitize-mutation.py`
 - Capture import check: `LMMOCK_SOURCE=<lmmock checkout> python scripts/check-capture-import.py`
 - Never commit secrets or real credentials; fixtures must be synthetic.
+
+## Relationships
+
+```repo-map
+repo: lmctl-ai/lminspect
+depends_on: lmctl-ai/lmcode-go, lmctl-ai/lmctl
+tests: lmctl-ai/lmmock   # redaction workflow
+```
